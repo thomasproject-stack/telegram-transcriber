@@ -1,0 +1,18 @@
+# Example systemd unit. Copy to /etc/systemd/system/, adjust paths/User, then:
+#   systemctl daemon-reload && systemctl enable --now telegram-transcriber
+[Unit]
+Description=Telegram audio-transcription bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=telegram-transcriber
+WorkingDirectory=/opt/telegram-transcriber
+EnvironmentFile=/opt/telegram-transcriber/.env
+ExecStart=/opt/telegram-transcriber/venv/bin/python bot.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

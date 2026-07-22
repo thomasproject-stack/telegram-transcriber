@@ -1,0 +1,21 @@
+# secrets & local config
+.env
+
+# Pyrogram session files (contain auth — never commit)
+*.session
+*.session-journal
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# runtime artifacts
+downloads/
+*.wav
+*.ogg
+*.oga
+*.mp3
+*.m4a
+transcript*.txt
